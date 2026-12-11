@@ -1,4 +1,3 @@
--- Rode no SQL Editor do Supabase. Contém as senhas: não publique este arquivo.
 create extension if not exists pgcrypto with schema extensions;
 create table reservas (
   id bigint generated always as identity primary key,

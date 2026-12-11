@@ -1,4 +1,3 @@
-// n = nome, c = categoria, img = foto. Para mostrar preço, acrescente p: 'R$ 0,00'
 const TEMAS = [
   {
     n: "Abelhinha",
