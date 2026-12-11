@@ -1,4 +1,5 @@
-const TEMAS = [
+// n = nome, c = categoria, img = foto. Para mostrar preço, acrescente p: 'R$ 0,00'
+let TEMAS = [
   {
     n: "Abelhinha",
     c: "Infantil",
@@ -69,4 +70,14 @@ const TEMAS = [
     c: "Chá de bebê",
     img: "../imagens/cha-de-bebe-azul.jpg",
   },
+];
+
+// Itens de mesas, cadeiras e toalhas (novos itens são cadastrados pelo painel)
+const EXTRAS = [
+  "Mesa de plástico",
+  "Cadeira de plástico",
+  "Kit mesa e cadeiras com capas",
+  "Tampão de mesa",
+  "Capa de mesa",
+  "Capa de cadeira",
 ];

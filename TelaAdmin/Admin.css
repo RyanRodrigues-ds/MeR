@@ -110,3 +110,123 @@ article {
   padding: 12px;
   margin: 12px 0;
 }
+
+button:hover {
+  filter: brightness(0.9);
+}
+nav.menu {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+nav.menu a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--card);
+}
+nav.menu a.atual {
+  background: var(--pink);
+  color: var(--on);
+}
+.filtro {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+.filtro label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.filtro input {
+  width: auto;
+}
+.quadro {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.col {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.col h3 {
+  display: flex;
+  justify-content: space-between;
+}
+.col > div {
+  display: grid;
+  gap: 10px;
+}
+.pedido {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px;
+  display: grid;
+  gap: 6px;
+  box-shadow: 0 1px 6px #0002;
+}
+.pedido header {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+.tempo {
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+.acoes {
+  display: flex;
+  gap: 8px;
+}
+.acoes button {
+  flex: 1;
+  padding: 8px;
+}
+.verde {
+  background: #15803d;
+  color: #fff;
+}
+.contorno {
+  background: transparent;
+  color: #c0264f;
+  border: 2px solid #c0264f;
+}
+.contorno:hover {
+  background: #c0264f;
+  color: #fff;
+  filter: none;
+}
+.linha {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 8px;
+  margin: 8px 0;
+}
+.linha span {
+  flex: 1;
+}
+.linha img {
+  width: 48px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+dialog {
+  background: var(--bg);
+  color: var(--fg);
+  border: 0;
+  border-radius: 16px;
+  width: min(420px, 94vw);
+}

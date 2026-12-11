@@ -1,81 +1,86 @@
-const $ = (i) => document.getElementById(i);
-let tk;
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-async function req(f, b) {
-  const r = await fetch(URL_DB + "/rest/v1/rpc/" + f, {
-    method: "POST",
-    headers: { apikey: CHAVE, "Content-Type": "application/json" },
-    body: JSON.stringify(b),
-  });
-  if (!r.ok) throw r.status;
-  const t = await r.text();
-  return t && JSON.parse(t);
+const hoje = () => new Date().toLocaleDateString("sv");
+let dados = [];
+
+const tempo = (d) => {
+  const m = Math.max(0, Math.round((Date.now() - new Date(d)) / 6e4));
+  if (m < 1) return "Agora";
+  if (m < 60) return `Há ${m} min`;
+  return m < 1440 ? `Há ${Math.floor(m / 60)} h` : `Há ${Math.floor(m / 1440)} dia(s)`;
+};
+
+async function carregar() {
+  dados = await rpc("admin_listar", { p_token: tk });
+  desenhar();
 }
-async function carrega() {
-  const l = await req("admin_listar", { p_token: tk });
-  $("l").innerHTML =
-    l
-      .map(
-        (x) =>
-          `<article><b>${esc(x.data_festa.split("-").reverse().join("/"))}: ${esc(x.turno)}, ${esc(x.tema || "sem tema")}</b><br>${esc(x.itens)}<br>Entrega: ${x.entrega ? "sim, " + esc(x.endereco) : "não"}<br>${esc(x.nome)}, ${esc(x.telefone)}<br>${esc(x.obs)}<br>Situação: ${esc(x.status)}<br><button data-id="${x.id}" data-s="confirmado">Confirmar</button> <button data-id="${x.id}" data-s="cancelado">Cancelar</button></article>`,
-      )
-      .join("") || "Nenhum pedido futuro.";
+
+// Cada pedido pode ter várias linhas (uma por tema); aqui viram um cartão só
+function agrupar(linhas) {
+  const m = new Map();
+  for (const r of linhas) {
+    if (!m.has(r.pedido)) m.set(r.pedido, { ...r, temas: [] });
+    if (r.tema) m.get(r.pedido).temas.push(r.tema);
+  }
+  return [...m.values()];
 }
-const falha = (e) =>
-  ($("msg").textContent =
-    e == 409
-      ? "Esse tema já está confirmado nessa data."
-      : "Não deu certo. Confira os dados e a configuração.");
-$("login").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
+
+function cartao(p) {
+  const id = `data-p="${p.pedido}"`;
+  const cancelar = `<button class="contorno" data-s="cancelado" ${id}>Cancelar</button>`;
+  const botoes =
+    p.status == "pendente"
+      ? cancelar + `<button class="verde" data-s="confirmado" ${id}>Confirmar</button>`
+      : p.status == "confirmado"
+        ? cancelar
+        : `<button class="contorno" data-x="${p.pedido}" aria-label="Excluir pedido"><i class="fa-solid fa-trash"></i></button>`;
+  const horas = p.cancelado_em
+    ? Math.max(0, Math.ceil(24 - (Date.now() - new Date(p.cancelado_em)) / 36e5))
+    : 0;
+  return `<article class="pedido">
+    <header><span>P-${p.pedido.slice(0, 4).toUpperCase()}</span><span class="tempo">${tempo(p.criado_em)}</span></header>
+    <b>${p.data_festa.split("-").reverse().join("/")} · ${esc(p.turno)}</b>
+    <span>${esc(p.nome)} · <a href="tel:${esc(p.telefone)}">${esc(p.telefone)}</a></span>
+    <span>${p.temas.length ? "Temas: " + esc(p.temas.join(", ")) : "Sem tema"}</span>
+    ${p.itens ? `<span>${esc(p.itens)}</span>` : ""}
+    <span>Entrega: ${p.entrega ? "sim, " + esc(p.endereco) : "não"}</span>
+    ${p.obs ? `<span>Obs.: ${esc(p.obs)}</span>` : ""}
+    ${p.status == "cancelado" ? `<span class="tempo">Exclusão automática em ${horas} h</span>` : ""}
+    <div class="acoes">${botoes}</div></article>`;
+}
+
+function desenhar() {
+  const dia = $("dia").value,
+    lista = agrupar(dados.filter((r) => !dia || r.data_festa == dia));
+  for (const s of ["pendente", "confirmado", "cancelado"]) {
+    const g = lista.filter((p) => p.status == s);
+    $("c-" + s).textContent = g.length;
+    $("col-" + s).innerHTML = g.map(cartao).join("") || '<p class="tempo">Nenhum pedido.</p>';
+  }
+}
+
+$("dia").value = hoje();
+$("dia").onchange = desenhar;
+$("hoje").onclick = () => {
+  $("dia").value = hoje();
+  desenhar();
+};
+$("todos").onclick = () => {
+  $("dia").value = "";
+  desenhar();
+};
+$("quadro").onclick = async (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
   try {
-    tk = await req("login", {
-      p_nome: f.nome.normalize("NFD").replace(/\p{M}/gu, "").trim().toLowerCase(),
-      p_senha: f.senha,
-    });
-    if (!tk) {
-      $("msg").textContent =
-        "Nome ou senha incorretos. Após 5 erros, o acesso fica bloqueado por 15 minutos.";
-      return;
+    if (b.dataset.x) {
+      if (!confirm("Excluir este pedido cancelado?")) return;
+      await rpc("admin_excluir", { p_token: tk, p_pedido: b.dataset.x });
+    } else {
+      await rpc("admin_status", { p_token: tk, p_pedido: b.dataset.p, p_status: b.dataset.s });
     }
-    e.target.reset();
-    e.target.hidden = true;
-    $("painel").hidden = false;
-    $("msg").textContent = "";
-    await carrega();
+    aviso("");
+    await carregar();
   } catch (x) {
     falha(x);
   }
 };
-$("novo").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
-  try {
-    await req("admin_reservar", {
-      p_token: tk,
-      p_tema: f.tema,
-      p_data: f.data_festa,
-      p_turno: f.turno,
-      p_nome: f.nome,
-      p_telefone: f.telefone,
-      p_itens: f.itens,
-    });
-    e.target.reset();
-    $("msg").textContent = "Data reservada.";
-    await carrega();
-  } catch (x) {
-    falha(x);
-  }
-};
-$("l").onclick = async (e) => {
-  const k = e.target.dataset;
-  if (!k.id) return;
-  try {
-    await req("admin_status", { p_token: tk, p_id: +k.id, p_status: k.s });
-    $("msg").textContent = "Atualizado.";
-    await carrega();
-  } catch (x) {
-    falha(x);
-  }
-};
+entrar(carregar);

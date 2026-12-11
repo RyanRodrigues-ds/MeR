@@ -206,11 +206,34 @@ footer .w {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 20px;
 }
-#zap {
+.flutuantes {
   position: fixed;
   right: 16px;
   bottom: 0;
   margin-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+#lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+.mini {
+  display: grid;
+  gap: 4px;
+  width: 90px;
+  justify-items: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.mini img {
+  width: 72px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 dialog {
   background: var(--bg);
@@ -312,4 +335,9 @@ details div a:hover {
   color: var(--pink);
   font-weight: 700;
   text-align: center;
+}
+
+.mini button {
+  padding: 4px 10px;
+  font-size: 0.8rem;
 }

@@ -29,8 +29,8 @@
           </details>
           <a href="#mesas">Mesas e cadeiras</a><a href="#baloes">Balões</a
           ><a href="#quem">Quem somos</a
-          ><a href="#pedido"
-            ><i class="fa-solid fa-cart-shopping"></i> <span id="n">Meu pedido</span></a
+          ><a href="pedido.html"
+            ><i class="fa-solid fa-cart-shopping"></i> <span class="qtd">Meu pedido</span></a
           >
         </nav>
       </div>
@@ -56,7 +56,7 @@
       <h2 id="mesas">Mesas e cadeiras</h2>
       <p class="m">
         Mesas e cadeiras de plástico, kits, tampões e capas.
-        <a href="#extras">Escolha as quantidades no seu pedido</a>.
+        <a href="pedido.html?mesas=1">Escolha as quantidades no seu pedido</a>.
       </p>
       <h2 id="baloes">Balões</h2>
       <p class="m">
@@ -73,41 +73,6 @@
         Empresa de aluguéis pegue e monte: decorações, mesas, cadeiras e toalhas, para festas e
         eventos em geral.
       </p>
-      <h2 id="pedido">Meu pedido</h2>
-      <p class="m" id="lista"></p>
-      <form id="fm">
-        <label>Seu nome<input name="nome" required maxlength="80" /></label
-        ><label>Telefone<input name="tel" type="tel" required maxlength="20" /></label
-        ><label>Data da festa<input name="data" type="date" required /></label
-        ><label
-          >Turno do evento<select name="turno" required>
-            <option value="">Selecione</option>
-            <option>Manhã</option>
-            <option>Tarde</option>
-            <option>Noite</option>
-          </select></label
-        ><label
-          >Precisa de entrega?<select name="entrega" required>
-            <option value="">Selecione</option>
-            <option>Não</option>
-            <option>Sim</option>
-          </select></label
-        ><label id="end" hidden>Endereço de entrega<input name="endereco" maxlength="200" /></label
-        ><label
-          >Deseja adicionar mesas e cadeiras ao seu pedido?<select id="quer">
-            <option>Não</option>
-            <option>Sim</option>
-          </select></label
-        >
-        <fieldset id="extras" hidden disabled>
-          <legend>Mesas, cadeiras e toalhas (quantidade)</legend>
-        </fieldset>
-        <label>Observações<textarea name="obs" rows="3" maxlength="500"></textarea></label
-        ><span id="err" role="alert"></span><button id="env">Fazer pedido</button
-        ><a class="btn" id="alt" target="_blank" rel="noopener" hidden
-          >Enviar pedido <i class="fa-brands fa-whatsapp"></i
-        ></a>
-      </form>
     </main>
     <footer>
       <div class="w">
@@ -139,15 +104,19 @@
         </div>
       </div>
     </footer>
-    <a
-      class="btn"
-      id="zap"
-      href="https://www.instagram.com/mer_pegue_e_monte_?cnvx=bDlyenYxbTRucWg1"
-      target="_blank"
-      rel="noopener"
-      aria-label="Instagram"
-      ><i class="fa-brands fa-instagram"></i
-    ></a>
+    <div class="flutuantes">
+      <a class="btn" href="pedido.html"
+        ><i class="fa-solid fa-cart-shopping"></i> <span class="qtd">Meu pedido</span></a
+      >
+      <a
+        class="btn"
+        href="https://www.instagram.com/mer_pegue_e_monte_?cnvx=bDlyenYxbTRucWg1"
+        target="_blank"
+        rel="noopener"
+        aria-label="Instagram"
+        ><i class="fa-brands fa-instagram"></i
+      ></a>
+    </div>
     <dialog id="d">
       <h3 id="dn"></h3>
       <p><img id="di" alt="" /></p>
@@ -156,6 +125,7 @@
     </dialog>
     <script src="../config.js"></script>
     <script src="../Themes.js"></script>
+    <script src="Comum.js"></script>
     <script src="Script.js"></script>
   </body>
 </html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Agendar | Painel MeR</title>
+    <meta name="robots" content="noindex" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="Admin.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+  </head>
+  <body>
+    <main class="w">
+      <div id="topo"></div>
+      <section id="painel" hidden>
+        <h2>Agendar evento combinado fora do site</h2>
+        <form id="novo">
+          <label>Data<input name="data" type="date" required /></label>
+          <label
+            >Turno<select name="turno" required>
+              <option>Manhã</option>
+              <option>Tarde</option>
+              <option>Noite</option>
+            </select></label
+          >
+          <label>Tema<select name="tema" id="tema"></select></label>
+          <label
+            >Mesas, cadeiras e outros itens<input
+              name="itens"
+              placeholder="Ex.: 10x Mesa de plástico"
+          /></label>
+          <label>Cliente<input name="nome" required maxlength="80" /></label>
+          <label>Telefone<input name="telefone" type="tel" required maxlength="20" /></label>
+          <button>Agendar</button>
+        </form>
+      </section>
+    </main>
+    <script src="../config.js"></script>
+    <script src="../Themes.js"></script>
+    <script src="AdminComum.js"></script>
+    <script src="AdminAgendar.js"></script>
+  </body>
+</html>

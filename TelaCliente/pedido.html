@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Meu pedido | MeR Pegue e Monte</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="Style.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="w">
+        <a class="logo" href="index.html">M&amp;R Pegue e Monte</a>
+        <nav>
+          <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+          <a href="index.html#temas">Temas</a>
+          <a href="pedido.html"
+            ><i class="fa-solid fa-cart-shopping"></i> <span class="qtd">Meu pedido</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="w">
+      <h2>Meu pedido</h2>
+      <p class="m" id="lista"></p>
+      <form id="fm">
+        <label>Seu nome<input name="nome" required maxlength="80" /></label
+        ><label>Telefone<input name="tel" type="tel" required maxlength="20" /></label
+        ><label>Data da festa<input name="data" type="date" required /></label
+        ><label
+          >Turno do evento<select name="turno" required>
+            <option value="">Selecione</option>
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select></label
+        ><label
+          >Precisa de entrega?<select name="entrega" required>
+            <option value="">Selecione</option>
+            <option>Não</option>
+            <option>Sim</option>
+          </select></label
+        ><label id="end" hidden>Endereço de entrega<input name="endereco" maxlength="200" /></label
+        ><label
+          >Deseja adicionar mesas e cadeiras ao seu pedido?<select id="quer">
+            <option>Não</option>
+            <option>Sim</option>
+          </select></label
+        >
+        <fieldset id="extras" hidden disabled>
+          <legend>Mesas, cadeiras e toalhas (quantidade)</legend>
+        </fieldset>
+        <label>Observações<textarea name="obs" rows="3" maxlength="500"></textarea></label
+        ><span id="err" role="alert"></span><button id="env">Fazer pedido</button
+        ><a class="btn" id="alt" target="_blank" rel="noopener" hidden
+          >Enviar pedido <i class="fa-brands fa-whatsapp"></i
+        ></a>
+      </form>
+    </main>
+    <footer>
+      <div class="w">
+        <div>
+          <h3>Serviços</h3>
+          <p>Kits pegue e monte<br />Decorações temáticas<br />Mesas, cadeiras e toalhas</p>
+        </div>
+        <div>
+          <h3>Contatos</h3>
+          <p>
+            <a
+              href="https://wa.me/5582987381983"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+              ><i class="fa-brands fa-whatsapp"></i> (82) 98738-1983</a
+            ><br /><a
+              href="https://www.instagram.com/mer_pegue_e_monte_?cnvx=bDlyenYxbTRucWg1"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i> @mer_pegue_e_monte_</a
+            >
+          </p>
+        </div>
+        <div>
+          <h3>Atendimento</h3>
+          <p>Combine o horário pelo WhatsApp.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="../config.js"></script>
+    <script src="../Themes.js"></script>
+    <script src="Comum.js"></script>
+    <script src="Pedido.js"></script>
+  </body>
+</html>

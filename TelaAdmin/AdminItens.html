@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Itens | Painel MeR</title>
+    <meta name="robots" content="noindex" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="Admin.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+  </head>
+  <body>
+    <main class="w">
+      <div id="topo"></div>
+      <section id="painel" hidden>
+        <h2>Itens</h2>
+        <p><button id="novo">+ Novo item</button></p>
+        <h3>Temas</h3>
+        <div id="lt"></div>
+        <h3>Mesas, cadeiras e toalhas</h3>
+        <div id="le"></div>
+        <dialog id="m">
+          <form id="fi">
+            <h3>Novo item</h3>
+            <label
+              >Tipo<select name="tipo">
+                <option value="tema">Tema de decoração</option>
+                <option value="extra">Mesas, cadeiras e toalhas</option>
+              </select></label
+            >
+            <label>Nome<input name="nome" required maxlength="80" /></label>
+            <div id="so-tema">
+              <label
+                >Categoria<input name="categoria" maxlength="40" placeholder="Ex.: Infantil"
+              /></label>
+              <label>Foto<input name="foto" type="file" accept="image/*" /></label>
+            </div>
+            <button>Salvar</button>
+            <button type="button" id="cancelar">Cancelar</button>
+          </form>
+        </dialog>
+      </section>
+    </main>
+    <script src="../config.js"></script>
+    <script src="../Themes.js"></script>
+    <script src="AdminComum.js"></script>
+    <script src="AdminItens.js"></script>
+  </body>
+</html>
