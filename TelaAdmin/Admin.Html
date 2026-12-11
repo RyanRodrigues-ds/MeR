@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Agenda MeR</title>
+    <meta name="robots" content="noindex" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="admin.css" rel="stylesheet" />
+  </head>
+  <body>
+    <main class="w">
+      <h2>Agenda de pedidos</h2>
+      <p id="msg" role="alert"></p>
+      <form id="login">
+        <label>Nome<input name="nome" autocomplete="username" required /></label
+        ><label
+          >Senha<input
+            name="senha"
+            type="password"
+            autocomplete="current-password"
+            required /></label
+        ><button>Entrar</button>
+      </form>
+      <section id="painel" hidden>
+        <form id="novo">
+          <h3>Reservar data (pedido feito fora do site)</h3>
+          <input name="tema" placeholder="Tema, igual ao do site (opcional)" /><select
+            name="turno"
+            required
+          >
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option></select
+          ><input name="itens" placeholder="Mesas, cadeiras etc." /><input
+            name="data_festa"
+            type="date"
+            required
+          /><input name="nome" placeholder="Cliente" required /><input
+            name="telefone"
+            placeholder="Telefone"
+            required
+          /><button>Reservar</button>
+        </form>
+        <div id="l"></div>
+      </section>
+    </main>
+    <script src="config.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>MeR Pegue e Monte</title>
+    <meta
+      name="claude:search"
+      content="Catálogo de decorações de festa para alugar no formato pegue e monte. A pessoa busca temas, escolhe a data e envia o pedido pelo WhatsApp."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link href="estilo.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="w">
+        <span class="logo">M&amp;R Pegue e Monte</span>
+        <nav>
+          <a href="#inicio"><i class="fa-solid fa-house"></i> Home</a>
+          <details id="menu">
+            <summary>Temas</summary>
+            <div id="sub"></div>
+          </details>
+          <a href="#mesas">Mesas e cadeiras</a><a href="#baloes">Balões</a
+          ><a href="#quem">Quem somos</a
+          ><a href="#pedido"
+            ><i class="fa-solid fa-cart-shopping"></i> <span id="n">Meu pedido</span></a
+          >
+        </nav>
+      </div>
+    </header>
+    <main class="w">
+      <section class="hero" id="inicio">
+        <div>
+          <h1>Locação de kits pegue e monte</h1>
+          <p>Decorações, mesas, cadeiras e toalhas para festas e eventos.</p>
+          <a class="btn" href="https://wa.me/5582987381983" target="_blank" rel="noopener"
+            ><i class="fa-brands fa-whatsapp"></i> WhatsApp</a
+          >
+        </div>
+        <div class="bolas" id="bolas"></div>
+      </section>
+      <h2 id="temas">Pegue e Monte</h2>
+      <div class="busca">
+        <i class="fa-solid fa-magnifying-glass"></i
+        ><input id="q" type="search" placeholder="Procure seu tema" aria-label="Procure seu tema" />
+      </div>
+      <div class="g" id="g"></div>
+      <p class="m"><button id="mais">Veja mais</button></p>
+      <h2 id="mesas">Mesas e cadeiras</h2>
+      <p class="m">
+        Mesas e cadeiras de plástico, kits, tampões e capas.
+        <a href="#extras">Escolha as quantidades no seu pedido</a>.
+      </p>
+      <h2 id="baloes">Balões</h2>
+      <p class="m">
+        Quer arco de balões nas cores da festa?
+        <a
+          href="https://wa.me/5582987381983?text=Ol%C3%A1!%20Quero%20saber%20sobre%20arco%20de%20bal%C3%B5es."
+          target="_blank"
+          rel="noopener"
+          >Consulte-nos</a
+        >.
+      </p>
+      <h2 id="quem">Quem somos</h2>
+      <p class="m">
+        Empresa de aluguéis pegue e monte: decorações, mesas, cadeiras e toalhas, para festas e
+        eventos em geral.
+      </p>
+      <h2 id="pedido">Meu pedido</h2>
+      <p class="m" id="lista"></p>
+      <form id="fm">
+        <label>Seu nome<input name="nome" required maxlength="80" /></label
+        ><label>Telefone<input name="tel" type="tel" required maxlength="20" /></label
+        ><label>Data da festa<input name="data" type="date" required /></label
+        ><label
+          >Turno do evento<select name="turno" required>
+            <option value="">Selecione</option>
+            <option>Manhã</option>
+            <option>Tarde</option>
+            <option>Noite</option>
+          </select></label
+        ><label
+          >Precisa de entrega?<select name="entrega" required>
+            <option value="">Selecione</option>
+            <option>Não</option>
+            <option>Sim</option>
+          </select></label
+        ><label id="end" hidden>Endereço de entrega<input name="endereco" maxlength="200" /></label
+        ><label
+          >Deseja adicionar mesas e cadeiras ao seu pedido?<select id="quer">
+            <option>Não</option>
+            <option>Sim</option>
+          </select></label
+        >
+        <fieldset id="extras" hidden disabled>
+          <legend>Mesas, cadeiras e toalhas (quantidade)</legend>
+        </fieldset>
+        <label>Observações<textarea name="obs" rows="3" maxlength="500"></textarea></label
+        ><span id="err" role="alert"></span><button id="env">Fazer pedido</button
+        ><a class="btn" id="alt" target="_blank" rel="noopener" hidden
+          >Enviar pedido <i class="fa-brands fa-whatsapp"></i
+        ></a>
+      </form>
+    </main>
+    <footer>
+      <div class="w">
+        <div>
+          <h3>Serviços</h3>
+          <p>Kits pegue e monte<br />Decorações temáticas<br />Mesas, cadeiras e toalhas</p>
+        </div>
+        <div>
+          <h3>Contatos</h3>
+          <p>
+            <a
+              href="https://wa.me/5582987381983"
+              target="_blank"
+              rel="noopener"
+              aria-label="WhatsApp"
+              ><i class="fa-brands fa-whatsapp"></i> (82) 98738-1983</a
+            ><br /><a
+              href="https://www.instagram.com/mer_pegue_e_monte_?cnvx=bDlyenYxbTRucWg1"
+              target="_blank"
+              rel="noopener"
+              aria-label="Instagram"
+              ><i class="fa-brands fa-instagram"></i> @mer_pegue_e_monte_</a
+            >
+          </p>
+        </div>
+        <div>
+          <h3>Atendimento</h3>
+          <p>Combine o horário pelo WhatsApp.</p>
+        </div>
+      </div>
+    </footer>
+    <a
+      class="btn"
+      id="zap"
+      href="https://www.instagram.com/mer_pegue_e_monte_?cnvx=bDlyenYxbTRucWg1"
+      target="_blank"
+      rel="noopener"
+      aria-label="Instagram"
+      ><i class="fa-brands fa-instagram"></i
+    ></a>
+    <dialog id="d">
+      <h3 id="dn"></h3>
+      <p><img id="di" alt="" /></p>
+      <p id="dc"></p>
+      <button id="da"></button> <button id="fechar">Fechar</button>
+    </dialog>
+    <script src="config.js"></script>
+    <script src="temas.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
